@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b25">
+<title>MINDGARDEN — рекламный ролик</title>
+<style>
+:root{--cream:#f3f0e7;--sage:#b9c8ad;--deep:#142b25;--gold:#d9c69b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#07130f;color:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+.player{height:100%;display:grid;place-items:center;padding:18px}
+.screen{position:relative;width:min(100%,1100px);aspect-ratio:16/9;max-height:calc(100vh - 112px);overflow:hidden;border-radius:18px;background:var(--deep);box-shadow:0 28px 90px #0009}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8%;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s;background:linear-gradient(135deg,#203e32,#101f1b)}
+.scene.active{opacity:1;visibility:visible}
+.scene:before,.scene:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.scene:before{width:62vw;height:62vw;max-width:760px;max-height:760px;background:radial-gradient(circle,#b4c9a51c 0 28%,transparent 70%);top:-38%;right:-15%}
+.scene:after{width:45vw;height:45vw;max-width:560px;max-height:560px;background:radial-gradient(circle,#e1d1a018 0 25%,transparent 70%);bottom:-42%;left:-12%}
+.content{position:relative;z-index:2;max-width:850px}
+.eyebrow{font-size:clamp(10px,1.2vw,14px);letter-spacing:.34em;text-transform:uppercase;color:var(--sage);margin-bottom:22px}
+h1{font-weight:400;letter-spacing:-.045em;font-size:clamp(38px,7vw,86px);line-height:1.02;margin:0 0 22px}
+h2{font-weight:400;letter-spacing:-.035em;font-size:clamp(30px,5.2vw,64px);line-height:1.08;margin:0 0 20px}
+p{font-size:clamp(14px,1.8vw,21px);line-height:1.6;color:#e1e6dc;margin:0 auto;max-width:660px}
+.brand{font-size:clamp(16px,2vw,22px);letter-spacing:.38em;font-weight:500;margin-bottom:32px}
+.logo-mark{width:66px;height:66px;border:1px solid #d8e1d0aa;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;color:var(--sage);font-size:30px}
+.pill{display:inline-block;margin-top:30px;border:1px solid #d9e2d066;border-radius:99px;padding:12px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.visual{position:absolute;inset:0;overflow:hidden;opacity:.75}
+.sun{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e8c7,#c8b98e 60%,#9e9b76);right:14%;top:13%;filter:blur(.3px);box-shadow:0 0 100px #e4d2a433}
+.hill{position:absolute;width:130%;height:65%;border-radius:50% 50% 0 0;left:-15%;bottom:-38%;background:linear-gradient(140deg,#82977c,#344e3d 65%)}
+.hill.two{height:52%;bottom:-35%;left:20%;background:linear-gradient(120deg,#526f59,#1b382c);opacity:.9}
+.leaf{position:absolute;width:18%;height:42%;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#9fb292aa,#3b654c88);filter:blur(1px);transform:rotate(35deg);left:12%;bottom:8%}
+.leaf.l2{left:auto;right:9%;bottom:2%;transform:rotate(-40deg) scale(.8)}
+.breath{width:clamp(110px,18vw,210px);aspect-ratio:1;border:1px solid #dce8d5aa;border-radius:50%;margin:28px auto 0;box-shadow:0 0 0 18px #dce8d510,0 0 0 38px #dce8d508;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.78);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+.scene.photo{background:linear-gradient(120deg,#243d32dd,#182a25dd),radial-gradient(ellipse at 70% 30%,#9aaa7d 0%,transparent 38%),linear-gradient(160deg,#526c53,#182b25)}
+.scene.yoga{background:linear-gradient(120deg,#263d32,#162923)}
+.yoga-art{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:45%;height:75%;opacity:.3}
+.yoga-art svg{width:100%;height:100%}
+.controls{width:min(100%,1100px);display:flex;align-items:center;gap:14px;padding:14px 4px;color:#dce5d9}
+button{border:1px solid #738579;background:#1b3028;color:#f3f0e7;border-radius:99px;padding:10px 18px;font-size:13px;cursor:pointer}
+button:hover{background:#294538}
+.progress-wrap{height:4px;background:#3a4a40;border-radius:5px;flex:1;cursor:pointer;overflow:hidden}
+.progress{height:100%;width:0;background:#c9d5b9;transition:width .2s linear}
+.time{font-variant-numeric:tabular-nums;font-size:12px;color:#b7c4b7;white-space:nowrap}
+.sound{font-size:12px;color:#aebdaf;white-space:nowrap}
+@media(max-width:600px){.player{padding:8px}.screen{max-height:70vh;border-radius:12px}.controls{gap:7px}.sound{display:none}button{padding:9px 13px}.content{padding:0 4%}}
+</style>
+</head>
+<body>
+<div class="player">
+  <main class="screen" id="screen" aria-label="Рекламный ролик MINDGARDEN">
+    <section class="scene active">
+      <div class="visual"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="leaf"></div><div class="leaf l2"></div></div>
+      <div class="content">
+        <div class="logo-mark">✳</div>
+        <div class="brand">MINDGARDEN</div>
+        <h1>Найди тишину<br>внутри себя.</h1>
+        <p>Маленькая пауза. Большая перемена.</p>
+      </div>
+    </section>
+    <section class="scene photo">
+      <div class="visual"><div class="sun" style="right:34%;top:8%;width:24%"></div><div class="hill" style="background:linear-gradient(140deg,#9aa889,#3a5844)"></div><div class="hill two"></div></div>
+      <div class="content">
+        <div class="eyebrow">MINDGARDEN · YOUR DAILY RESET</div>
+        <h2>Мир не обязан<br>замедляться.</h2>
+        <p>Но ты можешь позволить себе остановиться, вдохнуть и почувствовать настоящий момент.</p>
+      </div>
+    </section>
+    <section class="scene">
+      <div class="content">
+        <div class="eyebrow">01 · BREATHE</div>
+        <h2>Вдохни спокойствие.</h2>
+        <p>Мягкие дыхательные практики помогут сделать паузу и вернуться к себе.</p>
+        <div class="breath"></div>
+      </div>
+    </section>
+    <section class="scene yoga">
+      <div class="yoga-art">
+        <svg viewBox="0 0 300 400" fill="none" stroke="#d7e2cc" stroke-width="5" stroke-linecap="round">
+          <circle cx="150" cy="66" r="25"/>
+          <path d="M150 92 Q130 140 150 190 Q165 220 115 245 M150 190 Q190 210 215 245 M145 130 Q90 145 62 190 M155 130 Q210 145 238 190 M115 245 Q75 280 35 282 M215 245 Q250 280 278 282"/>
+          <path d="M65 310 Q150 290 235 310" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="content">
+        <div class="eyebrow">02 · MOVE</div>
+        <h2>Двигайся осознанно.</h2>
+        <p>Йога и бережные практики для тела, энергии и внутреннего равновесия.</p>
+      </div>
+    </section>
+    <section class="scene photo">
+      <div class="visual"><div class="sun" style="width:20%;right:18%;top:18%"></div><div class="hill" style="height:45%;background:linear-gradient(140deg,#87977a,#314b3b)"></div><div class="hill two" style="height:38%"></div></div>
+      <div class="content">
+        <div class="eyebrow">03 · GROW</div>
+        <h2>Расти в своём ритме.</h2>
+        <p>Медитации, дневник осознанности и небольшие ежедневные привычки — твой путь начинается с одного шага.</p>
+      </div>
+    </section>
+    <section class="scene">
+      <div class="content">
+        <div class="logo-mark">✳</div>
+        <div class="brand">MINDGARDEN</div>
+        <h1>Создай пространство<br>для себя.</h1>
+        <p>Твоя практика. Твой ритм. Твой внутренний сад.</p>
+        <div class="pill">Pause · Breathe · Bloom</div>
+      </div>
+    </section>
+  </main>
+  <div class="controls">
+    <button id="play">Ⅱ Пауза</button>
+    <div class="progress-wrap" id="track" aria-label="Перемотка"><div class="progress" id="progress"></div></div>
+    <span class="time" id="clock">0:00 / 0:42</span>
+    <span class="sound">Звук: атмосферный</span>
+    <button id="restart">↺ Сначала</button>
+  </div>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')], playBtn=document.getElementById('play'), progress=document.getElementById('progress'), clock=document.getElementById('clock'), track=document.getElementById('track');
+const durations=[6,6,7,7,7,9], total=durations.reduce((a,b)=>a+b,0);
+let elapsed=0, playing=true, last=performance.now(), raf;
+function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return `${m}:${String(r).padStart(2,'0')}`}
+function render(){let t=0,idx=0;for(let i=0;i<durations.length;i++){if(elapsed>=t)idx=i;t+=durations[i]}scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));progress.style.width=(elapsed/total*100)+'%';clock.textContent=fmt(elapsed)+' / '+fmt(total);if(elapsed>=total){playing=false;playBtn.textContent='▶ Повторить';return}}
+function loop(now){if(playing){elapsed+=Math.min((now-last)/1000,.1);if(elapsed>=total)elapsed=total;render()}last=now;raf=requestAnimationFrame(loop)}
+playBtn.onclick=()=>{if(elapsed>=total)elapsed=0;playing=!playing;playBtn.textContent=playing?'Ⅱ Пауза':'▶ Продолжить';last=performance.now();render()};
+document.getElementById('restart').onclick=()=>{elapsed=0;playing=true;playBtn.textContent='Ⅱ Пауза';last=performance.now();render()};
+track.onclick=e=>{const r=track.getBoundingClientRect();elapsed=Math.max(0,Math.min(total,((e.clientX-r.left)/r.width)*total));render()};
+render();raf=requestAnimationFrame(loop);
+</script>
+</body>
+</html>
